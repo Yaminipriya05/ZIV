@@ -164,23 +164,29 @@ def task_handler_id(given_id):
     elif request.method == 'PUT':
         data = request.get_json()
         title = data.get('title')
+        description = data.get('description')
         status = data.get('status')
 
-        if title is None and status is None:
-            return jsonify({"error": "Title and status value not provided"}), 400
+        if title is None and status is None and description is None:
+            return jsonify({"error": "Title, description and status value not provided"}), 400
 
         if title is not None:
             if not isinstance(title, str) or title.strip() == "":
                 return jsonify({"error": "Title should be a valid string !"}), 400
             task.title = title.strip()
 
+        if description is not None:
+            if not isinstance(description, str) or description.strip() =="":
+                return jsonify({"error":"Description should be a valid string!"}), 400
+            task.description = description.strip()
+
         if status is not None:
             try:
                 valid_status = {s.value.lower():s for s in StatusEnum}
-                status_enum = valid_status.get(status)
+                status_enum = valid_status.get(status.lower())
                 if not status_enum:
                     raise ValueError()
-            except ValueError():
+            except ValueError:
                 return jsonify({"error":f"The provided {status} is in-valid!. Allowed: {[s.value.lower() for s in StatusEnum]}"})
 
             task.status = status_enum

@@ -3,10 +3,12 @@ import { useNavigate, useParams } from "react-router-dom";
 import api from "../../api";
 import add_button from "../../assets/add_button.png";
 import { useUser } from "../../UserContext";
+import StatusDrop from "../Shared/StatusDrop";
 
 function Tasks() {
   const [title, setTitle] = useState("");
   const [description, setDescription] = useState("");
+  const [status, setStatus] = useState("");
   const [content, setContent] = useState("");
   const [comments, setComments] = useState([]);
   const [task, setTask] = useState(null);
@@ -20,6 +22,7 @@ function Tasks() {
     try {
       const response = await api.get(`/tasks/${taskId}`);
       setTask(response.data);
+      setStatus(response.data.status);
     } catch (error) {
       alert(error.message);
     }
@@ -58,7 +61,7 @@ function Tasks() {
       setComments(response.data);
     } catch (error) {
       if (error.response && error.response.status === 404) {
-        setComments([]); // No comments found, set empty array silently
+        setComments([]);
       } else {
         alert(error.message);
       }
@@ -85,6 +88,14 @@ function Tasks() {
     setTitle(task?.title || "");
     setDescription(task?.description || "");
     setShowForm(true);
+  };
+
+  const handleStatusChange = async (e) => {
+    const newStatus = e.target.value;
+    setStatus(newStatus);
+
+    const payload = { status: newStatus };
+    await updateTask(task.id, payload);
   };
 
   const handleSubmit = async (e) => {
@@ -127,10 +138,48 @@ function Tasks() {
 
   return (
     <div>
+      {/* Add Button to create comment */}
       <button className="add-btn" onClick={handleShowCommentForm}>
         <img src={add_button} alt="add comment" />
       </button>
 
+      {/* Task Header with Edit/Delete Buttons */}
+      <div className="project-header">
+        <div className="project-info">
+          <h1>{task?.title}</h1>
+          <p>{task?.description}</p>
+          <StatusDrop status={status} onChange={handleStatusChange} />
+        </div>
+
+        <div className="btn-group">
+          <button className="project-form-btn" onClick={handleShowForm}>
+            Edit
+          </button>
+          <button
+            className="project-form-btn"
+            onClick={() => deleteTask(parseInt(taskId))}
+          >
+            Delete
+          </button>
+        </div>
+      </div>
+
+      {/* Comments List */}
+      <div className="task-list-container">
+        <ul>
+          {comments.map((comment) => (
+            <li
+              key={comment.id}
+              className="task-card"
+              onClick={() => navigate(`/tasks/${taskId}/comments/${comment.id}`)}
+            >
+              {comment.content}
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      {/* Create Comment Form Modal */}
       {showCommentForm && (
         <div className="modal-overlay">
           <form className="project-form" onSubmit={handleSubmitComment}>
@@ -159,70 +208,43 @@ function Tasks() {
         </div>
       )}
 
-      <h1>{task?.title}</h1>
-      <p>{task?.description}</p>
+      {/* Update Task Form Modal */}
+      {showForm && (
+        <div className="modal-overlay">
+          <form className="project-form" onSubmit={handleSubmit}>
+            <h2>Update Task</h2>
 
-      <ul>
-        {comments.map((comment) => (
-          <li
-            key={comment.id}
-            className="task-card"
-            onClick={() => navigate(`/tasks/${taskId}/comments/${comment.id}`)}
-          >
-            {comment.content}
-          </li>
-        ))}
-      </ul>
+            <label htmlFor="title">Title</label>
+            <input
+              className="form-input"
+              type="text"
+              id="title"
+              value={title}
+              onChange={(e) => setTitle(e.target.value)}
+            />
 
-      <div className="btn-group">
-        <button className="project-form-btn" onClick={handleShowForm}>
-          Edit
-        </button>
+            <label htmlFor="description">Description</label>
+            <textarea
+              className="form-textarea"
+              id="description"
+              value={description}
+              onChange={(e) => setDescription(e.target.value)}
+            />
 
-        {showForm && (
-          <div className="modal-overlay">
-            <form className="project-form" onSubmit={handleSubmit}>
-              <h2>Update Task</h2>
+            <button className="project-form-btn" type="submit">
+              Update
+            </button>
 
-              <label htmlFor="title">Title</label>
-              <input
-                className="form-input"
-                type="text"
-                id="title"
-                value={title}
-                onChange={(e) => setTitle(e.target.value)}
-              />
-
-              <label htmlFor="description">Description</label>
-              <textarea
-                className="form-textarea"
-                id="description"
-                value={description}
-                onChange={(e) => setDescription(e.target.value)}
-              />
-
-              <button className="project-form-btn" type="submit">
-                Update
-              </button>
-
-              <button
-                className="project-form-btn"
-                type="button"
-                onClick={() => setShowForm(false)}
-              >
-                Cancel
-              </button>
-            </form>
-          </div>
-        )}
-
-        <button
-          className="project-form-btn"
-          onClick={() => deleteTask(parseInt(taskId))}
-        >
-          Delete
-        </button>
-      </div>
+            <button
+              className="project-form-btn"
+              type="button"
+              onClick={() => setShowForm(false)}
+            >
+              Cancel
+            </button>
+          </form>
+        </div>
+      )}
     </div>
   );
 }

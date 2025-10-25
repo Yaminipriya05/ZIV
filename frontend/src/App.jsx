@@ -23,9 +23,9 @@ function App() {
             <Route element={<PublicLayout/>}>
               <Route path="/login" element={<Login />} />
               <Route path="/register" element={<Register />} />
+              <Route path="/" element={<Home/>} />
             </Route>
             <Route element={<PrivateLayout/>}>
-              <Route path="/" element={<Home/>} />
               <Route path="/dashboard" element={<Dashboard />} />
               <Route path="/projects/:projectId" element={<Projects/>} />
               <Route path="/tasks/:taskId" element={<Tasks/>} />

@@ -14,6 +14,7 @@
 *{ box-sizing: border-box; }
 html, body, #root{ height: 100%}
 
+
 html, body{
   background-color: var(--surface);
   color: var(--text-primary);
@@ -22,6 +23,7 @@ html, body{
   overflow: auto;
   font-family: Alice, Arial, sans-serif;
 }
+
 
 #header-navbar{
   display: flex;
@@ -38,7 +40,9 @@ html, body{
   background-color: var(--background);
   color: var(--text-primary);
 
+
 }
+
 
 .logo{
   height:18px;
@@ -47,12 +51,15 @@ html, body{
   box-shadow: 0px 4px 12px var(--shadow);
 }
 
+
 #navbar-left, #navbar-right{
   display: flex;
   align-items: center;
   gap: 16px;
 
+
 }
+
 
 
 .sidebar{
@@ -73,9 +80,11 @@ html, body{
   border-radius: 5px;
 }
 
+
 .sidebar :hover{
   background-color: var(--hover-taupe);
 }
+
 
 
 .private-layout{
@@ -84,6 +93,7 @@ html, body{
   width: 100%;
   height: calc(100vh - 45px);
   }
+
 
 .private-content{
   position: absolute;
@@ -98,10 +108,12 @@ html, body{
 
 
 
+
 .link-to{
   text-decoration: none;
   color: var(--text-secondary);
 }
+
 
 
 
@@ -124,6 +136,7 @@ html, body{
 }
 
 
+
 .form-input{
   width: 85%;
   padding: 12px 14px;
@@ -133,6 +146,7 @@ html, body{
   color: var(--text-secondary);
   border-radius: 25px;
 }
+
 
 .form-textarea{
   width: 85%;
@@ -144,10 +158,12 @@ html, body{
   border-radius: 15px;
 }
 
+
 .form-input:focus, .form-textarea:focus {
   outline: none;
   box-shadow: 0 0 0 2px var(--primary-taupe);
 }
+
 
 
 #submitBtn{
@@ -162,22 +178,28 @@ html, body{
   
 }
 
+
 #submitBtn:hover{
   background: var(--button-hover);
   box-shadow: 0 6px 18px rgba(145, 140, 134, 0.6);
+
 
 }
 
 
 
+
 /* Projects */
+
 
 .project-list{
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(280px, 300px));
   justify-items: center;
 
+
 }
+
 
 .project-card{
   display: grid;
@@ -194,10 +216,13 @@ html, body{
   
 }
 
+
 .project-card:hover{
   border: 2px solid var(--primary-taupe);
 
+
 }
+
 
 .project-form-btn{
   background: var(--background-button);
@@ -208,17 +233,21 @@ html, body{
   margin: 2px;
 }
 
-.btn-group{
+
+/* edit & delete button */
+.btn-group {
   display: flex;
-  gap:10px;
-  justify-content: center;
+  gap: 10px;
+  align-items: flex-start;
 }
+
 
 
 .project-form-btn:hover{
   background-color: rgba(122, 96, 101, 0.688);
   cursor: pointer;
 }
+
 
 
 .user-dropdown{
@@ -240,33 +269,44 @@ html, body{
 
 
 
+
+/* CHANGED: Modal overlay - full screen with blur */
 .modal-overlay{
   position: fixed;
-  width: 80vw;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  width: 100vw;
   height: 100vh;
-  padding: 10px;
   display: flex;
   justify-content: center;
   align-items: center;
   z-index: 2000;
-  backdrop-filter: blur(4px);
-  overflow: hidden;
+  background-color: rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
 }
+
 
 body.modal-open{
   overflow: hidden;
 }
 
+
+/* CHANGED: Form inside modal - centered */
 .modal-overlay .project-form {
-  width: 600px;
-  height: auto;
+  width: 90%;
+  max-width: 600px;
+  max-height: 80vh;
   overflow-y: auto;
-  margin-bottom: 100px;
   padding: 40px;
   border-radius: 30px;
   background-color: var(--background);
-  box-shadow: 0 8px 32px rgba(0,0,0,0.2);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+  margin: 0;
 }
+
 
 .project-form{
   display: flex;
@@ -286,3 +326,152 @@ body.modal-open{
   font-size: 26px;
 }
 
+
+/* Tasks status */
+
+
+.status-select{
+    padding: 8px 12px;
+    font-size: 13px;
+    font-weight: 500;
+    border-radius: 20px;
+    cursor: pointer;
+    display: inline-block;
+    text-align: center;
+    transition: all 0.2s ease;
+    background-color: var(--background);
+    outline: none;
+}
+
+
+.status-select option {
+  background-color: var(--background);
+  color: var(--text-secondary);
+}
+
+
+.status-not-started {
+    color:orangered;
+    border: 1px solid orangered;
+}
+
+
+.status-in-progress {
+  color: blue;
+  border: 1px solid blue; 
+}
+
+
+.status-completed {
+  color: green;
+  border: 1px solid green;
+}
+
+
+.status-select:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 2px 4px rgba(180, 98, 98, 0.6);
+}
+
+
+/* project page arrangement */
+
+ul {
+  list-style: none;
+  padding: 0;
+  margin: 10px;
+}
+
+
+.project-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 32px;
+  padding-bottom: 16px;
+  border-bottom: 2px solid var(--border-color);
+}
+
+
+.project-info {
+  flex: 1;
+}
+
+
+.project-info h1 {
+  margin: 0 0 8px 0;
+  font-size: 32px;
+}
+
+
+.project-info p {
+  margin: 0;
+  padding-top: 8px;
+  font-size: 16px;
+}
+
+
+.task-list-container {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+
+.task-card{
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px;
+  margin-bottom: 12px;
+  border: 2px solid var(--border-color);
+  border-radius: 20px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+
+.task-card h2{
+  margin: 0;
+  font-size: 18px;
+  flex: 1;
+  padding-right: 16px;
+}
+
+
+.task-card:hover {
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+/* Comments Page styling */
+.comment-header {
+  margin-top: 100px;
+  text-align: center;
+  font-size: 2.2rem;
+  margin-bottom: 40px;
+}
+
+.comment-main-content {
+  max-width: 700px;
+  margin: 0 auto 40px auto;
+  padding: 20px 24px;
+  min-height: 200px;
+  box-sizing: border-box;
+  background: var(--background);
+  color: var(--text-primary);
+  font-size: 18px;
+  border: 2px solid var(--border-color);
+  border-radius: 20px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+  word-break: break-word;
+  display: flex;
+  align-items: start;
+  justify-content: flex-start;
+}
+
+.comment-btn-group {
+  display: flex;
+  gap: 18px;
+  justify-content: center;
+  margin-bottom: 40px;
+}

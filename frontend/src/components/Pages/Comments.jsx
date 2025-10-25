@@ -69,6 +69,7 @@ function Comments(){
         };
 
         await updateComment(payload);
+        await fetchComment();
         setShowForm(false);
         
     }
@@ -77,11 +78,14 @@ function Comments(){
 
     return (
         <div>
-            <h1>Comment / Issue</h1>
-            <h3>{comment?.content}</h3>
+            <h1 className="comment-header">Comment / Issue</h1>
+            
+             <div className="comment-main-content">
+                {comment?.content}
+            </div>
 
 
-            <div className="btn-group">
+            <div className="comment-btn-group">
                 <button
                     className="project-form-btn"
                     onClick={() => setShowForm((prev) => !prev)}>
@@ -106,7 +110,7 @@ function Comments(){
                             onChange={(e)=> setContent(e.target.value)}
                         />
 
-                        <button className="proj-form-btn" type="submit">
+                        <button className="project-form-btn" type="submit">
                             Update
                         </button>
 
