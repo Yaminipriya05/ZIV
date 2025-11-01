@@ -2,7 +2,7 @@ function Footer(){
 
     return(
         <footer>
-            <p>copy&</p>
+            <p>© {new Date().getFullYear()} ZIV</p>
         </footer>
     );
 }

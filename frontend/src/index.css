@@ -475,3 +475,358 @@ ul {
   justify-content: center;
   margin-bottom: 40px;
 }
+
+
+/* PROJECT MEMBERS MODAL STYLES */
+
+.manage-members-btn {
+  padding: 10px 20px;
+  background: var(--background-button);
+  color: var(--text-primary);
+  border: 2px solid var(--border-color);
+  border-radius: 20px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 500;
+  margin-bottom: 20px;
+  transition: all 0.3s ease;
+}
+
+.manage-members-btn:hover {
+  background: var(--button-hover);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+/* Modal Overlay - Blurred Background */
+.members-modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 2000;
+}
+
+/* Modal Content - Centered */
+.members-modal-content {
+  background-color: var(--background);
+  border: 2px solid var(--border-color);
+  border-radius: 25px;
+  padding: 30px;
+  max-width: 550px;
+  width: 90%;
+  max-height: 80vh;
+  overflow-y: auto;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.25);
+  color: var(--text-primary);
+}
+
+/* Modal Header */
+.members-modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+  padding-bottom: 15px;
+  border-bottom: 2px solid var(--border-color);
+}
+
+.members-modal-header h2 {
+  margin: 0;
+  font-size: 24px;
+}
+
+/* Close Button */
+.members-modal-close {
+  background: transparent;
+  border: none;
+  font-size: 32px;
+  cursor: pointer;
+  color: var(--text-secondary);
+  padding: 0;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: color 0.2s ease;
+}
+
+.members-modal-close:hover {
+  color: var(--text-primary);
+}
+
+/* Assign Section */
+.members-assign-section {
+  margin-bottom: 30px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.members-select {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid var(--border-color);
+  border-radius: 15px;
+  background-color: var(--surface);
+  color: var(--text-secondary);
+  font-size: 14px;
+  cursor: pointer;
+  transition: border-color 0.3s ease;
+}
+
+.members-select:focus {
+  outline: none;
+  border-color: var(--primary-taupe);
+  box-shadow: 0 0 0 2px var(--primary-taupe);
+}
+
+/* Assign Button */
+.members-assign-btn {
+  width: 100%;
+  padding: 12px;
+  background: var(--background-button);
+  border: 2px solid var(--border-color);
+  border-radius: 15px;
+  color: var(--text-primary);
+  font-weight: 600;
+  font-size: 14px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.members-assign-btn:hover {
+  background: var(--button-hover);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+/* Members List Section */
+.members-list-section {
+  padding-top: 20px;
+  border-top: 2px solid var(--border-color);
+}
+
+.members-list-section h3 {
+  margin: 0 0 15px 0;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.members-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.members-list-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 14px;
+  background-color: var(--surface);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  font-size: 14px;
+}
+
+.members-role {
+  font-style: italic;
+  color: var(--text-secondary);
+  font-size: 12px;
+  text-transform: capitalize;
+  background-color: var(--background);
+  padding: 4px 8px;
+  border-radius: 8px;
+}
+
+/* Empty State */
+.members-empty {
+  text-align: center;
+  color: var(--text-secondary);
+  font-size: 14px;
+  padding: 20px;
+  margin: 0;
+  font-style: italic;
+}
+
+/* ---------------------------
+   Home page (ZIV) - minimal
+   Uses existing :root variables
+   --------------------------- */
+
+.home-page {
+  min-height: calc(100vh - 40px); /* leave room for fixed header (#header-navbar) */
+  display: flex;
+  flex-direction: column;
+  background: var(--surface);
+  color: var(--text-primary);
+  font-family: Alice, Arial, sans-serif;
+}
+
+/* Keep nav alone — do NOT change #header-navbar */
+/* Place our local header/content beneath the global navbar */
+.home-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding: 0 24px;
+  margin-top: 56px; /* pushes content below the fixed navbar (40px) + breathing room */
+  box-sizing: border-box;
+}
+
+/* Logo block should appear toward left with sufficient gap from top & left */
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-left: 8px; /* small left padding inside the page content */
+}
+
+/* Slightly larger logo placed below the navbar */
+.brand-logo {
+  width: 48px;
+  height: 48px;
+  border-radius: 8px;
+  object-fit: contain;
+  background: var(--background); /* makes it pop on surface */
+  border: 1px solid var(--border-color);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.06);
+}
+
+/* Brand text */
+.brand-title {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--primary-taupe);
+  letter-spacing: 0.6px;
+}
+
+/* Keep nav (right) intact visually but do not alter alignment of global navbar */
+.home-nav {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+/* Small link style consistent with theme */
+.nav-link {
+  text-decoration: none;
+  color: var(--text-secondary);
+  padding: 8px 12px;
+  border-radius: 12px;
+  transition: color 0.15s ease, background 0.15s ease;
+}
+.nav-link:hover { color: var(--text-primary); background: rgba(0,0,0,0.02); }
+
+/* CTA button */
+.nav-cta {
+  text-decoration: none;
+  padding: 8px 14px;
+  border-radius: 14px;
+  background: var(--background-button);
+  color: var(--text-primary);
+  border: 1px solid var(--border-color);
+  font-weight: 600;
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+}
+.nav-cta:hover { background: var(--button-hover); transform: translateY(-2px); }
+
+/* ---------- Full-screen hero ---------- */
+.home-hero {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 28px 20px;
+  box-sizing: border-box;
+}
+
+/* Centered inner column */
+.hero-inner {
+  width: 100%;
+  max-width: 920px;
+  text-align: center;
+  padding: 6vh 20px; /* vertical breathing room */
+}
+
+/* Tagline — big and elegant */
+.hero-title {
+  font-size: 3.2rem;
+  line-height: 1.02;
+  margin: 0 0 14px;
+  color: var(--accent-deep);
+  font-weight: 700;
+  letter-spacing: 0.2px;
+}
+
+/* Short single-line description */
+.hero-sub {
+  max-width: 64ch;
+  margin: 0 auto 28px;
+  color: var(--text-secondary);
+  font-size: 1.05rem;
+  line-height: 1.6;
+}
+
+/* CTA group */
+.hero-ctas {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  margin-top: 6px;
+}
+
+/* Generic button used on homepage */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 18px;
+  border-radius: 14px;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  border: 1px solid var(--border-color);
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+}
+
+/* Primary filled CTA */
+.btn-primary {
+  background: var(--background-button);
+  color: var(--text-primary);
+  box-shadow: 0 10px 28px rgba(126,106,92,0.06);
+}
+.btn-primary:hover { background: var(--button-hover); transform: translateY(-3px); }
+
+/* Outline CTA */
+.btn-outline {
+  background: transparent;
+  color: var(--primary-taupe);
+}
+.btn-outline:hover { background: rgba(0,0,0,0.02); color: var(--text-primary); }
+
+/* Keep footer as-is (you said you'll import existing one) */
+footer { margin-top: 20px; }
+
+/* ---------- Responsive tweaks ---------- */
+@media (max-width: 800px) {
+  .hero-title { font-size: 2.2rem; }
+  .hero-sub { font-size: 1rem; padding: 0 6px; }
+  .brand-logo { width: 40px; height: 40px; }
+  .home-header { margin-top: 52px; padding: 0 12px; }
+  .hero-inner { padding: 8vh 12px; }
+  .btn { padding: 10px 14px; border-radius: 12px; }
+}

@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import api from "../../api";
 import add_button from "../../assets/add_button.png";
+import assign_user from  "../../assets/assign_user.png";
 import { useUser } from "../../UserContext";
 import StatusDrop from "../Shared/StatusDrop";
 
@@ -14,6 +15,12 @@ function Tasks() {
   const [task, setTask] = useState(null);
   const [showForm, setShowForm] = useState(false);
   const [showCommentForm, setShowCommentForm] = useState(false);
+  const [userRole, setUserRole] = useState(null);
+   const [showAssignModal, setShowAssignModal] = useState(false); // NEW
+  const [availableUsers, setAvailableUsers] = useState([]); // NEW
+  const [selectedUser, setSelectedUser] = useState(""); // NEW
+  
+
   const { user } = useUser();
   const navigate = useNavigate();
   const { taskId } = useParams();
@@ -95,7 +102,8 @@ function Tasks() {
     setStatus(newStatus);
 
     const payload = { status: newStatus };
-    await updateTask(task.id, payload);
+    await api.put(`/tasks/status/${taskId}`, payload);  // Use the correct endpoint
+    await fetchTask();  // Refresh task data
   };
 
   const handleSubmit = async (e) => {
@@ -131,10 +139,49 @@ function Tasks() {
     await createComment(payload);
   };
 
+  const fetchUserRole = async (projectId) => {
+    try{
+      const res = await api.get(`/projects/${projectId}/user-role`);
+      if (res.status === 200){
+        setUserRole(res.data.role);
+      }
+    } catch (error) {
+      setUserRole(null);
+    }
+  };
+
+    const fetchProjectMembers = async (projectId) => {
+    try {
+      const res = await api.get(`/projects/${projectId}/users`); // must exist in your backend
+      setAvailableUsers(res.data);
+    } catch (error) {
+      console.error("Error fetching project members:", error);
+    }
+  };
+
+  const assignDeveloper = async (userId) => {
+    try {
+      await api.post(`/tasks/${taskId}/assign`, { user_id: parseInt(userId) });
+      alert("Developer assigned successfully!");
+      setShowAssignModal(false);
+    } catch (error) {
+      alert(error.response?.data?.message || error.message);
+    }
+  };
+
+  const handleAssignDeveloper = () => {
+    setShowAssignModal(true);
+    fetchProjectMembers(task.project_id);
+  };
+
   useEffect(() => {
     fetchTask();
     fetchComments();
   }, [taskId]);
+
+  useEffect(() => {
+  if (task?.project_id) fetchUserRole(task.project_id);
+}, [task]);
 
   return (
     <div>
@@ -151,6 +198,7 @@ function Tasks() {
           <StatusDrop status={status} onChange={handleStatusChange} />
         </div>
 
+      {userRole === 'admin' && (
         <div className="btn-group">
           <button className="project-form-btn" onClick={handleShowForm}>
             Edit
@@ -161,7 +209,17 @@ function Tasks() {
           >
             Delete
           </button>
+
+          {/* NEW BUTTON */}
+          <button className="assign_user-btn"
+            //className="project-form-btn"
+            onClick={handleAssignDeveloper}
+          >
+            <img src={assign_user} alt="assign user" />
+          </button>
         </div>
+      )}
+
       </div>
 
       {/* Comments List */}
@@ -178,6 +236,50 @@ function Tasks() {
           ))}
         </ul>
       </div>
+
+            {/* Assign Developer Modal */}
+      {showAssignModal && (
+        <div className="modal-overlay">
+          <form
+            className="project-form"
+            onSubmit={(e) => {
+              e.preventDefault();
+              if (!selectedUser) return alert("Please select a developer");
+              assignDeveloper(parseInt(selectedUser));
+            }}
+          >
+            <h2>Assign Developer to Task</h2>
+
+            <label htmlFor="developer">Select Developer</label>
+            <select
+              id="developer"
+              className="form-input"
+              value={selectedUser}
+              onChange={(e) => setSelectedUser(e.target.value)}
+            >
+              <option value="">-- Select --</option>
+              {availableUsers
+                .filter((u) => u.role === "developer") // show only developers
+                .map((u) => (
+                  <option key={u.id} value={u.id}>
+                    {u.username}
+                  </option>
+                ))}
+            </select>
+
+            <button className="project-form-btn" type="submit">
+                Assign
+            </button>
+            <button
+              className="project-form-btn"
+              type="button"
+              onClick={() => setShowAssignModal(false)}
+            >
+              Cancel
+            </button>
+          </form>
+        </div>
+      )}
 
       {/* Create Comment Form Modal */}
       {showCommentForm && (

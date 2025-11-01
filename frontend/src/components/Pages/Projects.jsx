@@ -3,6 +3,9 @@ import { useEffect, useState } from "react";
 import api from "../../api";
 import add_button from "../../assets/add_button.png"; 
 import StatusDrop from "../Shared/StatusDrop";
+import ProjectMembers from "./ProjectMembers";
+
+
 
 function Projects() {
     
@@ -13,6 +16,7 @@ function Projects() {
     const [tasks, setTasks] = useState([]);
     const [showForm, setShowForm] = useState(false);
     const [showTaskForm, setShowTaskForm] = useState(false);
+    const [userRole, setUserRole] = useState(null);
 
     const navigate = useNavigate();
     const { projectId } = useParams();
@@ -102,7 +106,7 @@ function Projects() {
         
         try {
             const payload = { status: newStatus };
-            await api.put(`/tasks/${taskId}`, payload);
+            await api.put(`/tasks/status/${taskId}`, payload);
             fetchTasks();
         } catch (error) {
             alert(error.message);
@@ -140,19 +144,34 @@ function Projects() {
         createTask(payload);
     };
 
+    // Fetch user's role
+    const fetchUserRole = async () => {
+        try{
+            const res = await api.get(`/projects/${projectId}/user-role`);
+            if (res.status === 200){
+                setUserRole(res.data.role);
+            }
+        } catch (error) {
+            setUserRole(null);
+        }
+    };
+
     // Initial Fetch
     useEffect(() => {
         fetchProject();
+        fetchUserRole();
         fetchTasks();
     }, [projectId]);
 
     return (
         <div>
             {/* Add Button to create task */}
-            <button className="add-btn" onClick={handleShowTaskForm}>
-                <img src={add_button} alt="create task" />
-            </button>
-
+            {userRole === 'admin' && (
+                <button className="add-btn" onClick={handleShowTaskForm}>
+                    <img src={add_button} alt="create task" />
+                </button>
+             )}
+           
             {/* Project Header with Edit/Delete Buttons */}
             <div className="project-header">
                 <div className="project-info">
@@ -160,14 +179,18 @@ function Projects() {
                     <p>{project?.description}</p>
                 </div>
 
+            {userRole === 'admin' && ( 
                 <div className="btn-group">
                     <button className="project-form-btn" onClick={handleShowEditForm}>
                         Edit
                     </button>
+                    
                     <button className="project-form-btn" onClick={() => deleteProject(project?.id)}>
                         Delete
                     </button>
                 </div>
+            )}
+            
             </div>
 
             {/* Task List */}
@@ -260,6 +283,10 @@ function Projects() {
                     </form>
                 </div>
             )}
+
+        {userRole === "admin" && (
+            <ProjectMembers projectId={projectId} userRole={userRole} />
+        )}   
         </div>
     );
 }

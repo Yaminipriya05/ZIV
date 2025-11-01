@@ -21,6 +21,7 @@ function App() {
         <UserProvider> 
           <Routes>
             <Route element={<PublicLayout/>}>
+            
               <Route path="/login" element={<Login />} />
               <Route path="/register" element={<Register />} />
               <Route path="/" element={<Home/>} />
